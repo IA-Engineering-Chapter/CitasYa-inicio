@@ -1,0 +1,13 @@
+# Instrucciones del proyecto
+- Proyecto Spring Boot 3.3.5 con Java 17 y arquitectura hexagonal; ejecuta `mvn clean test` para validar.
+- Inicia localmente con `mvn spring-boot:run`.
+- `domain/` contiene modelo, excepciones y puertos; no debe importar Spring ni Jakarta.
+- Cada caso de uso es una interfaz en `domain/port/in` con un único método.
+- `application/service` implementa casos de uso y depende de puertos de salida, nunca de infraestructura.
+- Los controladores REST llaman a casos de uso, nunca a repositorios.
+- Mantén los DTOs como `record` en `infrastructure/adapter/in/rest/dto`.
+- Declara siempre `@PathVariable("id")` con el nombre explícito.
+- Centraliza errores en `GlobalExceptionHandler` y devuelve `ProblemDetail` para 400, 404 y 409.
+- Usa nombres de negocio en español, por ejemplo `cancelar` y `CitaService`.
+- No registres datos personales en logs; registra únicamente IDs.
+- No agregues dependencias sin pedir confirmación.
